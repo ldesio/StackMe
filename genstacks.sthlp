@@ -1,6 +1,5 @@
-*!Apr 14'26
-*! Apr 14'26
 {smcl}
+{*! Nov 28'26}
 {cmd:help {cmdab:genst:acks}}
 {hline}
 
@@ -12,7 +11,6 @@ you are familiar with concepts introduced in StackMe's {help stackme##Datastacki
 help-text before proceeding){p_end}
 {p2colreset}{...}
 
-
 {title:Syntax}
 
 {p 6 16 2}
@@ -22,7 +20,6 @@ help-text before proceeding){p_end}
 
 {p 6 32 2}
 {opt genst:acks} {it:{help varlist:namelist}}{cmd:,} {it:options} 
-
 
 {p 2 2 2}where {varlist} in syntax 1 lists the names of variables constituting one or more 
 so-called {it:batter(ies)} of items, each {help stackMe##Datastacking:battery} delimited by "||", 
@@ -56,7 +53,6 @@ Because each varlist or stubname is focused on a specific set of items, it may b
 dataset more than once ({help stackme##Doublystackeddata:double-stacking} the dataset to accommodate two nested 
 sets of batteries or saving stacked data for each set of items in a different .dta file, each named for the 
 type of item that is its focus).
-
    
 {synoptset 22 tabbed}{...}
 {synopthdr}
@@ -81,7 +77,6 @@ is to produce diagnostics for all contexts).{p_end}
 {synopt :{opt no:diagnostics}}Equivalent to limitdiags(0).{p_end}
 
 {synoptline}
-
 
 {marker Description}
 {title: Description}
@@ -173,7 +168,6 @@ data rather than according to the sequential order of those values. But those va
 which only the user can check. See also the special note on reference values in the help text for 
 {help gendist:{ul:gendi}st}.
 
-
 {title:Options}
 
 {phang}
@@ -199,7 +193,7 @@ are appropriately reshaped. Occasionally there may be additional linkage variabl
 included as additional batteries among those in a {cmdab:genst:acks} {varlist} or implied by a {cmdab:genst:acks} namelist 
 (see above). It will be up to the user to keep track of any such variables, reshaping them as needed and documenting their 
 usage with appropriate variable labels. NOTE that the labels and values linked to by {it:{cmd:SMitem}} will be applied to 
-all variables stacked by the same {cmdab:genst:acks) command, so it is well worth the trouble of labeling the categories of 
+all variables stacked by the same {cmdab:genst:acks} command, so it is well worth the trouble of labeling the categories of 
 such a variable. {it:{cmd:SMitem}} and {it:{cmd:S2item}} can be temorarily renamed by employing the {opt ite:mname(name)} 
 option fpr any {cmd:stackMe} command that offers such an option (all except {cmdab:gendummies}). The associated variable 
 named in the relevant characteristic can be changed or cleared by {cmd:stackMe}'s {cmdab:SMite:mname} utility or its 
@@ -220,7 +214,7 @@ fielded in a country where that question was not meaningful for a given battery 
 
 {phang}
 {opt kee:pmisstacks} cancels default treatment of dropping stacks with all-missing values, saving (sometimes considerable) 
-filespace for the resulting stacked dataset. Note that the numbering of stacks held in variable {it:{cmd:SMstkid}} remains 
+filespace for the resulting stacked dataset. Note that the numbering of stacks held in variable {it:{cmd:S{cmdab:genst:acksMstkid}} remains 
 unchanged when missing stacks are dropped.
 
 {phang}
@@ -233,8 +227,6 @@ through stacking stages after processing # batteries.{p_end}
 {p 4 4}Specific options all have default settings, but option {opt rep:lace} is commonly employed to remove 
 variables that are redundant after stacking (which they are not if {cmd:stackMe}'s command {help genplace} 
 is to be employed}.{p_end}
-
-
 
 {title:Examples}
 
@@ -250,7 +242,6 @@ originals of reshaped variables to be dropped.{p_end}
 the risk that some of the variables might not be present in all contexts. Indeed this is the 
 command created internally by {cmd: genstacks}, translating the first format into the (less 
 risky) second syntax (and warning the user if the two do not match).{p_end}
-
 
 {marker Generatedvariables}
 {title:Generated variables}
