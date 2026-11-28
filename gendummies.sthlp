@@ -1,50 +1,51 @@
-*! Oct 22'26
 {smcl}
+{*! Nov 29'26}
 {cmd:help gendummies}
 {hline}
 
 {title:Title}
 
 {p2colset 5 20 22 2}{...}
-{p2col :{ul:gendu}mmies {hline 2}}Generates batterie(s) of dummy variables with suffixes taken from category values{p_end}
+{p2col :{ul:gendu}mmies {hline 2}}Generates batterie(s) of dummy variables with suffixes taken from category codes{p_end}
 {p2colreset}{...}
 
 
 {title:Syntax}
 
 {p 8 16 2}
-{opt gendummies} {varlist} [{cmd:,} {it:options} ]
+{opt gendummies} {varlist} [{cmd:,} {opt stu:bnames} [{otheropts} ]]
 
-{p 9 9 2}generates as many dummy variables for each variable in varlist as that variable has different category values, 
-using as stubname for each dummy the name of the categorical variable whose values became numeric suffixes to that stub.
+{p 8}or
 
-{p 5}or
+{p 8 19 2}
+{opt gendummies} {varlist} [ {bf:,} {opt stu:bnames} [{otheropts}] || {varlist} {bf:,} {opt stu:bnames} [{otheropts}] || [...] ]
 
-{p 8 16 2}
-{opt gendu:mmies} {varlists}, stubnames()... [ || {varnames} , stubnames()... [ || ... ] ]{p_end}
-
-{p 9 9 2}generates as many dummy variables from each variable in varlist as that variable has different category 
-values, taking the stubname for each generated variable from the optioned list of stubnames, one stubname for each 
-varname in order of occurance in each list.
-
-{p 4 4 2}For {cmdab:gendu:mmies}, alone among {help stackme} commands, no options are required. If/in/weight expressions 
-have no effect if supplied.{p_end} 
+{p 8 8}The first syntax produces a set of dummy variables, as many dummies as there are categories for each varlist 
+variable (so three variables with four categories each would yield twleve dummies). The second syntax permits the 
+user to specify the variables in varlists (separated by "||"), with different stubnames for each varlist. For {cmdab:gendu:mmies}, 
+alone among {help stackme} commands, no options are required. If/in/weight expressions have no effect if supplied.{p_end} 
+{p 8 8}{bf:Note that} the most effective approach to using {cmdab:gendu:mmies} is generally to use Stata's 
+{help rename group} command (see especially Rule 17) to rename variables appropriately before invoking 
+{cmd:gendummies}.
 
 {p 4 4 2}Missing data must be coded according to standard {bf:Stata} conventions. Datasets using other conventions 
 should first be pre-processed using {bf:Stata}'s {help mvdecode} command.{p_end}
+
+{p 4 4 2}Weights are allowed but have no effect on the resulting outcome variables.{p_end}
 
 
 {synoptset 18 tabbed}{...}
 {synopthdr}
 {synoptline}
 {p2colset 5 22 20 2}
-{synopt :{opth stu:bname(namelist)}}Optional stubname(s) for generated dummy variable(s) (default is to use the names of 
-the variables from which each dummy is generated).{p_end}
-{synopt :{opt dup:refix(str)}}if specified, string prefix to replace the "du" that, followed by "_", serves as default 
-string-prefix for each generated dummy variable.{p_end}
-{synopt :{opt nod:uprefix}}suppress the "du_" or optioned string-prefix mentioned above.
-{synopt :{opt apr:efix(str)}} if specified, a string of text that replaces the "_" following the default or optioned 
-string prefix, listed above, for all generated varnames. Should normally start with "_".{p_end}
+{synopt :{opth stu:bnames(namelist)}}Optional stubname for generated dummy variable(s) (default is to use the name of 
+the variable from which the dummies are generated. If multiple variables are listed in {varlist} then the same 
+number of stubnames must be provided. Stubname(s), should not already have a numeric suffix.{p_end}
+{synopt :{opt dup:refix}} if specified, a string of text that serves as prefix to the stubname. By default the prefix 
+"du_" is used to indicate that generated variables were produced by {cmd:stackme}'s {cmdab:gendu:mmies} command.{p_end}
+{synopt :{opt nod:uprefix}} if specified, cancel the default convention of prepending the letters "du_" to the front 
+of any outcome dummy.{p_end}
+{synopt :{opt apr:efix}} if specified, a string of text (the same for all stubnames) that replaces the default prefix.{p_end}
 {synopt :{opt inc:ludemissing}}Include missing values coded as zeros.{p_end}
 
 {p 4}None of these options are required.{p_end}
@@ -84,41 +85,36 @@ numbers for the same items, which only the user can check.
 {title:Options}
 
 {phang}
-{opt stu:bname(name)} If specified, optional name(s) for the stub(s) used to name the generated dummy variable(s). The 
-recommended default is to use as stubnames the names of the variables from which dummies are being generated; but if 
-replacements are being supplied, there must be as many stubnames as variable names Any alternative stubname should 
-itself not name a variable that has a numeric suffix.{p_end}
+{opt stu:bname(name)} If specified, optional stubname(s) for the stub used to name the generated dummy variable(s). 
+The recommended default is to use as stubname(s) the name(s) of the variable(s) from which dummies are being generated. 
+If stubnames are provided there must be the same number of stubnames as varnames.{p_end}
 
 {phang}
-{opt dup:refix} if specified, a string of text that, followed by "_", replaces the default string-prefix for each
-generated dummy variable. By default the prefix "du_" is used to indicate that generated variables were produced by 
-{cmd:stackme}'s {cmdab:gendu:mmies} command.{p_end}
+{opt dup:refix} if specified, a string of text that serves as prefix to the stubname. By default the prefix "du_" 
+is used to indicate that generated variables were produced by {cmd:stackme}'s {cmdab:gendu:mmies} command.{p_end}
 
 {phang}
-{opt nod:uprefix} if specified, eliminate the default outcome varname prefix and flollowing "_" without providing an 
-alternative.{p_end}
+{opt nod:uprefix} if specified, eliminate the default outcome varname prefix without providing an alternative.{p_end}
 
 {phang}
-{opt apr:efix} if specified, a single string of text that will replace the "_" that follows the default or optioned string 
-prefix listed above. Distinguishes the outcomes generated by one varlist from the outcomes for other varlist(s) using 
-the same stubnames. The replacement text must start with an alphabetic character and contain only those and numeric 
-character(s), along with "_" and "&". Should normally start with "_"; will end with "_" whether specified or not.{p_end}
+{opt apr:efix} if specified, a single string of text (it will apply to all stubnames in a given varlist) that replaces 
+the default stubname prefix.{p_end}
 
 {phang}
 {opt inc:ludemissing} if specified, code missing values for each {it:varname} as zero. If there is already a 
 non-missing category coded 0, the user should first employ Stata's {help recode} command to change the value 
-of 0 to 1 more than the current maximum category value.{p_end}
+of 0 to some otherwise unused category value.{p_end}
 
 {p 4}All options have default settings.
 
-{pstd} NOTE ON STACKING CATEGORICAL VARIABLES. Using {cmd:gendummies} as a preliminary to stacking a normal survey 
-item with less than 10 categories is an easy way to produce a corresponding stacked variable. But, if the categorical 
-variable has significantly more categories than that, this uses up a lot of space in the unstacked data and is not 
-very useful when stacked. A more economical procedure is to let the many-categoried item be duplicated onto the 
-separate stacks (the natural fate for variables that are not reshaped during stacking) and use logical expressions 
-to derive one or more corresponding stacked variables (eg. 'generate vote = ptyvot==SMstkid', which produces a dummy 
-variable equal to 1 where the expression is true (in this example, where the party voted for is the party of that 
-stack) and 0 otherwise.
+{pstd} NOTE ON STACKING CATEGORICAL VARIABLES. Using {cmd:gendummies} as a preliminary to stacking 
+a normal survey item with less than 10 categories is an easy way to produce a corresponding stacked variable. But, 
+if the cetegorical variable has significantly more categories than that, this uses up a lot of space in the 
+unstacked data and is not very useful when stacked. A more economical procedure is to let the many-categoried 
+item be duplicated onto the separate stacks (the natural fate for variables that are not reshaped during stacking) 
+and use logical expressions to derive one or more corresponding stacked variables (eg. 'generate vote = ptyvot==SMstkid', 
+which produces a dummy variable equal to 1 where the expression is true (in this example, where the party voted for 
+is the party of that stack) and 0 otherwise.
 
 
 
@@ -129,10 +125,10 @@ stack) and 0 otherwise.
 {pstd}Generate three batteries of dummy variables, one battery member (outcome variable) for each value of each named 
 variable. Each outcome variable will be named by appending, to the original variable names (used as stubnames), suffixes 
 identifying the values found; use of the option {it:includemissing} ensures that missing values on any of these variables 
-will coded zero on the resulting dummy variables – provided there is not already a category numbered "0".{p_end}
+will coded zero on the resulting dummy variables.{p_end}
 
-{phang2}{cmd:. gendummies denom churchat educ, stubnames(religion religious education) || gender }{p_end}
+{phang2}{cmd:. gendummies religion religious, stub(relig churchat) || education married, stub(educ wed) }{p_end}
 
-{pstd}Generate dummies with stubnames "religion" "religious" "education" and "gender", one dummy for for each value found 
-in the data for the variables {it:denom churchat educ} and {it:gender}. Since option {opt inc:ludemissing} is omitted, 
-missing values on the original variable(s) will produce missing values for all the resulting dummy outcomes.{p_end}
+{pstd}Generate dummies with stubnames "relig" "churchat" "educ" and "wed", one dummy for for each value found 
+in the data for the variables {it:denom churchat} and {it:educ wed}. Since option {opt inc:lude} is omitted, missing 
+values on the original variable(s) will produce missing values on all the resulting dummy outcomes.{p_end}
