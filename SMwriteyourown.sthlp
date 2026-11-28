@@ -1,5 +1,5 @@
-*! Feb 23`26
 {smcl}
+{*! Feb 23`26}
 {cmd:help SMwriteYourOwn}
 {hline}
 
@@ -7,8 +7,9 @@
 
 {p2colset 3 23 23 2}{...}
 {p2col :{bf:SMwriteYourOwn} {hline 2}}Facilities within {bf:{help StackMe}} for user-written 
-commands: Using "hooks" built-in to {cmd:stackMe}'s {bf:{help genplace}} command to explore 
-double-stacking and its alternatives when using multi-level (hierarchical) data{p_end}
+commands: Using "hooks" built-in to {cmd:stackMe}'s {bf:{help genplace}} command to explore ways 
+to extend the fuctionality of {bf:stackMe} by linking it to user-written and Stata commands; 
+with reflections on double-stacking and its alternatives when using multi-level (hierarchical) data{p_end}
 {p2colreset}{...}
 
 
@@ -137,7 +138,7 @@ order to use subordinate battery items as as control variables. This is the subs
 in the next section of this illustrative helpfile, the next step on the way to contributing user-supplied 
 programs that will run under {help stackMe}.{p_end}
 
-
+{{marker subordinatebatteries}
 {space 2}{title:Baby steps (1): simple strategies for summarizing subordinate battery values}
 
 {p 2 2 2}
