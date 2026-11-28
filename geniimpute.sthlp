@@ -1,5 +1,5 @@
-*! Oct 22'26
 {smcl}
+{*! Nov 28'26}
 {cmd:help geniimpute}
 {hline}
 
@@ -22,7 +22,7 @@ Generates imputed values with which it plugs missing data observations for each 
 estimation models that include other {varlist} members (along with optioned additional variables for which 
 the user may want to first plug their own missing data).{p_end}
 
-{p 6}or
+{p 12}or
 
 {p 8 16 2}
 {opt genii:mpute} {varlist} [if][in][wt] || {varlist} [wt] [ || ... || varlist} [wt], additional()... {p_end}
@@ -32,14 +32,14 @@ A faster alternative (because involving only a single option-list) in which succ
 by the same options, specified after the final varlist.{p_end}
 
 {pstd}
-The resulting imputed outcomes will be named by prefixing (with "i_" or such other string as set by option 
+The resulting imputed outcomes will be named by prefixing (with "ii_" or such other string as set by option 
 {opt iprefix}) each outcome name.
 
 {pstd}
 This command can be used with either stacked or unstacked data. It typically involves a number of steps (see 
 Description); but {bf:speed of execution} is increased by specifying as many of these steps as possible
 in successive varlists appended to the same {bf:genii} command. In that case [if] or [in] should follow the 
-first {varlist}; weights can be specified following any or all {varlist}s;{p_end}
+first {varlist}; weights can be specified following any or all {varlist}s.{p_end}
 
 {pstd}
 {bf:If the data are not yet stacked:} each varlist should enumerate members of the one battery for which missing 
@@ -77,7 +77,7 @@ bounds as found for that variable's unimputed values{p_end}
 
 {p 2}{ul:Data-structure options}
 
-{synopt :{opt con:textvars(varlist)}}{generally unspecified) a set of variables identifying the different 
+{synopt :{opt con:textvars(varlist)}}generally unspecified) a set of variables identifying the different 
 electoral contexts within which imputations will be separately generated (required if the default, recorded 
 as a 'data characteristic' by command {cmdab:SMcon:textvars}, is to be overriden){p_end}
 {synopt :{opt nocon:texts}}ignore any previously-established context variables{p_end}
@@ -88,8 +88,9 @@ as a 'data characteristic' by command {cmdab:SMcon:textvars}, is to be overriden
 {synopt :{opt ipr:efix(name)}}prefix for generated outcome variables (default is "ii_").{p_end}
 {synopt :{opt mpr:efix(name)}}prefix for generated outcome variables indicating original missingness
 of a variable (default is "im_").{p_end}
-{synopt :{opt apr:efix(name)}}one or more text characters to replace the "_" char that follows EACH of the default 
-prefixes referenced above. Can end with "_".{p_end}
+{synopt :{opt apr:efix(name)}}one or more text characters to replace the whole of the existing prefix (up to) the 
+"_" char that follows EACH of the default prefixes referenced above. Will end with "_" whether or not this was 
+included in the user-supplied text.{p_end}
 {synopt :{opt kee:pmissing}}keeps all generated outcome variables indicating original missingness (otherwise dropped){p_end}
 {synopt :{opt rep:lace}}drops all original variables in (each) {varlist} after imputation.{p_end}
 
@@ -203,10 +204,7 @@ command; and those seeds would need to be recorded in Stata's data {help note}s 
 
 {phang}
 {opth addvars(varlist)} if specified, additional variables to include in the imputation model beyond 
-those in {it:varlist}. These additional variables will not have any missing values imputed. In syntax 
-2 these additional variables can be specified before a colon that introduces the variables for which 
-missing values are to be imputed. Although these might be seen as prefix variables, because there can 
-be more than one of them they may not themselves be prefixed with string-prefixes.
+those in {it:varlist}. These additional variables will not have any missing values imputed.
 
 {phang}
 {opt selected} if specified, selects among {it:additional} variables only those with no more 
@@ -240,8 +238,8 @@ when imputing missing values for batteries of variables that should all have the
 
 {phang}
 {opth ran:geofvalues(#-#)} if specified, substitutes for the two options listed above.{p_end}
-{phang}
 
+{phang}
 {opt boundedvalues} if specified, bounds the minimum and maximum of imputed values to the  
 min/max found in unimputed values of the same variable. This overrides minofrange/maxofrange 
 for specific variables if the bounded range is smaller. Seldom used with variable batteries.{p_end}
@@ -274,14 +272,15 @@ missingness of each variable in {it:varlist} (default is "im_"). These generated
 assigned a non-missing value by {cmd:geniimpute}).{p_end}
 
 {phang}
-{opt apr:efix(str} if specified, one or more text characters to replace the "_" character that follows EACH 
-of the default or optioned prefixes mentioned above. The replacement text must start with an alphabetic character and contain 
-only those and numeric character(s), along with "_" and "&". Provides a simple means of altering ALL prefixes 
-employed for outcome variables generated by this command or varlist, perhaps to distinguish different treatments 
-in terms of mean-plugging, weighting, subsetting, or the like.{p_end}
+{opt apr:efix(str)} if specified, one or more text characters to replace the entire string of characters 
+that, by default, preceed the "_" character that introduces the input variable name. The replacement text 
+must start with an alphabetic character and contain only those and numeric character(s), along with "_" and 
+"&". Provides a simple means of altering ALL prefixes employed for outcome variables generated by this 
+command or varlist, perhaps to distinguish different treatments in terms of mean-plugging, weighting, 
+subsetting, or the like.{p_end}
 
 {phang}
-{opt keepmissing} if specified, keeps all {cmd:mprefix*} variables indicating original missingnes 
+{opt keepmissing} if specified, keeps all {cmd:mprefix} variables indicating original missingnes 
 (by default these are dropped after imputed vars have been created).{p_end}
 
 {phang}
@@ -306,8 +305,8 @@ to # (default is to display diagnostics, which can be quite voluminous, for all 
 
 {title:Examples}
 
-{phang2}{cmd:. geniimpute ptv1-ptv5 || pttaxcuts1-pttaxcuts5 || pteduspend1-pteduspend5, addvars(prox_party1-prox_party5) 
-range(0/10) limitdiag(5)}{p_end}
+{phang2}{cmd:. geniimpute ptv1-ptv5 || pttaxcuts1-pttaxcuts5 || pteduspend1-pteduspend5, addvars(prox_party1-prox_party5)} 
+{cmd:range(0/10) limitdiag(5)}{p_end}
 
 {pstd}Using unstacked data, generate plugging values to replace missing values in the above variable batteries, having the 
 same number (5) of items in each battery and the same minimum and maximum values. Battery stubnames suggest that the variables 
