@@ -27,6 +27,9 @@ whereas {help varlist:namelist} in syntax 2 lists the textual "stubs" that will 
 after reshaping – one stub in Syntax 2 for each varlist in Syntax 1. So syntax 2 involves less 
 typing and provides less opportunity for error.
 
+{p 2 2 2}Missing data must be coded according to standard {bf:Stata} conventions. Datasets using other conventions 
+should first be pre-processed using {bf:Stata}'s {help mvdecode} command.{p_end}
+
 {p 2 2 2}
 Stubnames must be the same for all variables in a battery. If a battery's variables do not have consistent 
 stubnames, each with a numeric suffix that distinguishes one battery item from the next, then they need to be 
@@ -201,7 +204,7 @@ counterpart for doubly-stacked data.{p_end}
 
 {phang}
 {opt rep:lace} ensures that all original batteries of variables, identified as such in a Syntax 1 {cmdab:gendi:st} 
-command or implied by the stubs listed in a Syntax 2 {cmdab:gendi:st} {it:namelist}, are be dropped after stacking, 
+command or implied by the stubs listed in a Syntax 2 {cmdab:gendi:st} {it:namelist}, are to be dropped after stacking, 
 saving considerable filespace and somewhat reducing execution time. The default is to keep all original variables 
 on grounds that it is hard to be sure they will never be needed. See the helpfile for {help genplace:{ul:genpl}ace} 
 for examples of variables that need to be retained in their original form after stacking.{p_end}
