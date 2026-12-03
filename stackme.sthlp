@@ -228,8 +228,7 @@ for more on this topic.{p_end}
 model underlies their generation: each dummy variable simply represents one category taken from a categorical 
 variable. So long as all categories are represented in this fashion, the information contained in a battery of 
 dummies is identical to the information contained in the categorical variable from which those dummies were 
-derived. Strictly speaking, no pre-processing was involved (reason why {cmdab:gendu:mmies} outcome variables are 
-not provided with prefix strings, except in special circumstances.{p_end}
+derived. Strictly speaking, no pre-processing was involved (reason why prefix strings for {cmdab:gendu:mmies} outcome variables are optional.{p_end}
 
 {marker Doublystackeddata}
 {title:Doubly-stacked data}
@@ -758,4 +757,3 @@ De Sio, L. and Franklin, M. (2011) "StackMe: A Stata package for manipulating mu
 To better understand generic variable analysis in a comparative framework see:{break}
 Eijk, C. van der, Brug, W. van der, Kroh, M. and Franklin, M. (2006) "Rethinking the dependent variable in voting 
 behavior: On the measurement and analysis of electoral utilities", {it:Electoral Studies} 25(3): 424-447.{p_end}
- 
