@@ -1,3 +1,5 @@
+
+
 d 'STACKME': module contining various tools for stacked data analysis
 d
 d  The STACKME package is a small collection of tools for the
@@ -18,20 +20,33 @@ d Support: email ldesio@@luiss.it
 d
 d Author: Mark Franklin, European University Institute
 d Support: email mark.franklin@@eui.eu
-d
-f stackme.sthlp
-f stackme.ado
+f SMutilities.sthlp
+f SMwriteyourown.sthlp
 f gendist.ado
 f gendist.sthlp
+f gendistP.ado
 f gendummies.ado
 f gendummies.sthlp
-f genyhats.ado
-f genyhats.sthlp
+f gendummiesP.ado
 f geniimpute.ado
 f geniimpute.sthlp
+f geniimputeO.ado
+f geniimputeP.ado
+f genmeanstats.ado
+f genmeanstats.sthlp
+f genmeanstatsP.ado
+f genplace.ado
+f genplace.sthlp
+f genplaceO.ado
+f genplaceP.ado
 f genstacks.ado
 f genstacks.sthlp
-f genmeans.ado
-f genplace.ado
+f genstacksO.ado
+f genstacksP.ado
+f genyhats.ado
+f genyhats.sthlp
+f genyhatsP.ado
+f iimpute.ado
+f stackme.ado
+f stackme.sthlp
 f stackmeWrapper.ado
-
